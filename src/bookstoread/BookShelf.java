@@ -10,13 +10,17 @@ public class BookShelf {
     }
 
 
-    public void add(Book bookToAdd) {
-
-        books.add(bookToAdd);
+    public void add(Book... booksToAdd) {
+        books.addAll(List.of(booksToAdd));
     }
 
     public List<Book> arrange() {
         return books.stream().sorted().collect(Collectors.toList());
     }
+
+    public List<Book> arrange(Comparator<Book> criteria) {
+        return books.stream().sorted(criteria).collect(Collectors.toList());
+    }
+
 
 }
